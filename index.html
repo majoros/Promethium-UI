@@ -4,7 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>promethium-ui</title>
+    <title>Promethium</title>
+    <script>
+      // Runtime config. Deployed containers fill the ${SITE_*} placeholders via
+      // envsubst in docker-entrypoint.sh; in local dev they stay literal and the
+      // fallbacks apply.
+      window.site_title = 'Promethium'
+      window.site_base_url = window.location.origin
+      window.site_api_path = '/api/v1'
+      window.site_env = '${SITE_ENV}'.startsWith('$') ? 'DEV' : '${SITE_ENV}'
+    </script>
   </head>
   <body>
     <div id="root"></div>

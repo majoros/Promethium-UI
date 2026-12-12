@@ -6,14 +6,25 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build_dev": "tsc -b && vite build --mode development --sourcemap",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.11",
+    "@mui/material": "^7.3.11",
+    "@mui/x-date-pickers": "^8.29.6",
+    "@tanstack/react-router": "^1.171.0",
+    "@toolpad/core": "^0.16.0",
+    "material-react-table": "^3.2.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@tanstack/react-router-devtools": "^1.167.5",
+    "@tanstack/router-plugin": "^1.170.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
