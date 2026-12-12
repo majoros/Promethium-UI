@@ -12,7 +12,7 @@ React + TypeScript frontend built with Vite.
 ## Development
 
 ```bash
-# Terminal 1: backend (port 8000)
+# Terminal 1: backend (port 7230)
 cd ~/git/Promethium && ./sbin/dev RUN
 
 # Terminal 2: UI
@@ -25,11 +25,20 @@ does), then runs Vite with HMR. Ctrl+C stops both.
 
 | URL | Service |
 |-|-|
-| http://localhost:3000 | UI through the nginx proxy (use this) |
-| http://localhost:5173 | Vite dev server directly (also proxies `/api/` to :8000) |
-| http://localhost:8000 | Backend API |
+| http://localhost:7232 | UI through the nginx proxy (use this) |
+| http://localhost:7233 | Vite dev server directly (also proxies `/api/` to :7230) |
+| http://localhost:7230 | Backend API |
 
-Ports can be overridden with `PROXY_PORT`, `VITE_PORT` and `API_PORT`. On Linux the
+Dev ports for the two Promethium projects are allocated from 7230 up so they never collide:
+
+| Port | Project | Service |
+|-|-|-|
+| 7230 | Promethium | Backend API (host side of the dev container) |
+| 7231 | Promethium | Postgres (host side of the dev container) |
+| 7232 | Promethium-UI | nginx dev proxy |
+| 7233 | Promethium-UI | Vite dev server |
+
+They can be overridden with `PROXY_PORT`, `VITE_PORT` and `API_PORT`. On Linux the
 script runs `docker` through `sudo`.
 
 ### Scripts

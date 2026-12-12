@@ -24,7 +24,7 @@ export default defineConfig({
     // sbin/build_dev adds an nginx proxy in front that does the same routing the K8s ingress does.
     proxy: {
       '/api/': {
-        target: 'http://localhost:8000',
+        target: 'http://localhost:7230',
         changeOrigin: true,
       },
     },

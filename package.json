@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 7233 --strictPort",
     "build": "tsc -b && vite build",
     "build_dev": "tsc -b && vite build --mode development --sourcemap",
     "lint": "oxlint",
