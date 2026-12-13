@@ -1,4 +1,5 @@
 import DashboardIcon from '@mui/icons-material/Dashboard'
+import DepartureBoardIcon from '@mui/icons-material/DepartureBoard'
 import PeopleIcon from '@mui/icons-material/People'
 import PropaneTankIcon from '@mui/icons-material/PropaneTank'
 import type { Navigation } from '@toolpad/core/AppProvider'
@@ -12,4 +13,6 @@ export const navigation: Navigation = [
   { kind: 'header', title: 'Accounts' },
   { segment: 'customers', title: 'Customers', icon: <PeopleIcon /> },
   { segment: 'tanks', title: 'Tanks', icon: <PropaneTankIcon /> },
+  { kind: 'header', title: 'Operations' },
+  { segment: 'delivery-orders', title: 'Delivery Orders', icon: <DepartureBoardIcon /> },
 ]
