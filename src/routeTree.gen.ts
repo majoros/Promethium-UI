@@ -13,6 +13,8 @@ import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
 import { Route as DashboardCustomersRouteImport } from './routes/_dashboard/customers'
 import { Route as DashboardDeliveryOrdersRouteImport } from './routes/_dashboard/delivery-orders'
+import { Route as DashboardInvoicesRouteImport } from './routes/_dashboard/invoices'
+import { Route as DashboardPaymentsRouteImport } from './routes/_dashboard/payments'
 import { Route as DashboardTanksRouteImport } from './routes/_dashboard/tanks'
 
 const DashboardRoute = DashboardRouteImport.update({
@@ -34,6 +36,16 @@ const DashboardDeliveryOrdersRoute = DashboardDeliveryOrdersRouteImport.update({
   path: '/delivery-orders',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardInvoicesRoute = DashboardInvoicesRouteImport.update({
+  id: '/invoices',
+  path: '/invoices',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardPaymentsRoute = DashboardPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardTanksRoute = DashboardTanksRouteImport.update({
   id: '/tanks',
   path: '/tanks',
@@ -44,11 +56,15 @@ export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
   '/customers': typeof DashboardCustomersRoute
   '/delivery-orders': typeof DashboardDeliveryOrdersRoute
+  '/invoices': typeof DashboardInvoicesRoute
+  '/payments': typeof DashboardPaymentsRoute
   '/tanks': typeof DashboardTanksRoute
 }
 export interface FileRoutesByTo {
   '/customers': typeof DashboardCustomersRoute
   '/delivery-orders': typeof DashboardDeliveryOrdersRoute
+  '/invoices': typeof DashboardInvoicesRoute
+  '/payments': typeof DashboardPaymentsRoute
   '/tanks': typeof DashboardTanksRoute
   '/': typeof DashboardIndexRoute
 }
@@ -57,19 +73,35 @@ export interface FileRoutesById {
   '/_dashboard': typeof DashboardRouteWithChildren
   '/_dashboard/customers': typeof DashboardCustomersRoute
   '/_dashboard/delivery-orders': typeof DashboardDeliveryOrdersRoute
+  '/_dashboard/invoices': typeof DashboardInvoicesRoute
+  '/_dashboard/payments': typeof DashboardPaymentsRoute
   '/_dashboard/tanks': typeof DashboardTanksRoute
   '/_dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/customers' | '/delivery-orders' | '/tanks'
+  fullPaths:
+    | '/'
+    | '/customers'
+    | '/delivery-orders'
+    | '/invoices'
+    | '/payments'
+    | '/tanks'
   fileRoutesByTo: FileRoutesByTo
-  to: '/customers' | '/delivery-orders' | '/tanks' | '/'
+  to:
+    | '/customers'
+    | '/delivery-orders'
+    | '/invoices'
+    | '/payments'
+    | '/tanks'
+    | '/'
   id:
     | '__root__'
     | '/_dashboard'
     | '/_dashboard/customers'
     | '/_dashboard/delivery-orders'
+    | '/_dashboard/invoices'
+    | '/_dashboard/payments'
     | '/_dashboard/tanks'
     | '/_dashboard/'
   fileRoutesById: FileRoutesById
@@ -108,6 +140,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardDeliveryOrdersRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/invoices': {
+      id: '/_dashboard/invoices'
+      path: '/invoices'
+      fullPath: '/invoices'
+      preLoaderRoute: typeof DashboardInvoicesRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/payments': {
+      id: '/_dashboard/payments'
+      path: '/payments'
+      fullPath: '/payments'
+      preLoaderRoute: typeof DashboardPaymentsRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/_dashboard/tanks': {
       id: '/_dashboard/tanks'
       path: '/tanks'
@@ -121,6 +167,8 @@ declare module '@tanstack/react-router' {
 interface DashboardRouteChildren {
   DashboardCustomersRoute: typeof DashboardCustomersRoute
   DashboardDeliveryOrdersRoute: typeof DashboardDeliveryOrdersRoute
+  DashboardInvoicesRoute: typeof DashboardInvoicesRoute
+  DashboardPaymentsRoute: typeof DashboardPaymentsRoute
   DashboardTanksRoute: typeof DashboardTanksRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
@@ -128,6 +176,8 @@ interface DashboardRouteChildren {
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCustomersRoute: DashboardCustomersRoute,
   DashboardDeliveryOrdersRoute: DashboardDeliveryOrdersRoute,
+  DashboardInvoicesRoute: DashboardInvoicesRoute,
+  DashboardPaymentsRoute: DashboardPaymentsRoute,
   DashboardTanksRoute: DashboardTanksRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }

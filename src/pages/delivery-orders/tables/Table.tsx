@@ -23,7 +23,7 @@ import type { DeliveryOrderProps } from '@/pages/delivery-orders/types'
 import { useTruckOptions } from '@/pages/trucks/hooks'
 import { useDriverOptions } from '@/pages/users/hooks'
 import { customerDisplayName, formatGallons, personFullName } from '@/utils/formatting'
-import { dayjs } from '@/utils/utils'
+import { toServerFilters } from '@/utils/tableFilters'
 
 import CancelDeliveryOrderDialog from '../dialogs/Cancel'
 import CompleteDeliveryOrderDialog from '../dialogs/Complete'
@@ -47,19 +47,6 @@ const MORE_DISABLED = {
   COMPLETE: 'Only dispatched orders can be completed',
 }
 
-/** MRT's date-range filter holds Dayjs objects; the server wants YYYY-MM-DD. */
-const toServerFilterValue = (value: unknown): unknown =>
-  Array.isArray(value)
-    ? value.map((v) => (dayjs.isDayjs(v) ? (v.isValid() ? v.format('YYYY-MM-DD') : '') : v))
-    : value
-
-/** An empty range filter ([null, null] when the filter row is first shown) means no filter. */
-const isEmptyFilter = (value: unknown): boolean =>
-  value === '' ||
-  value === null ||
-  value === undefined ||
-  (Array.isArray(value) && value.every((v) => v === '' || v === null || v === undefined))
-
 export default function DeliveryOrderTable() {
   const { enqueueSnackbar } = useSnackbar()
 
@@ -78,13 +65,7 @@ export default function DeliveryOrderTable() {
     setPagination,
   } = useTableState({ initialSorting: [{ id: 'created_at', desc: true }] })
 
-  const serverFilters = useMemo(
-    () =>
-      columnFilters
-        .map((filter) => ({ ...filter, value: toServerFilterValue(filter.value) }))
-        .filter((filter) => !isEmptyFilter(filter.value)),
-    [columnFilters]
-  )
+  const serverFilters = useMemo(() => toServerFilters(columnFilters), [columnFilters])
 
   const { customers } = useCustomerOptions()
   const { drivers } = useDriverOptions()

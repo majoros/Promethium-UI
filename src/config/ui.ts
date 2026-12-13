@@ -17,6 +17,7 @@ export const FALLBACK_MESSAGES = {
   NONE: 'None',
   UNASSIGNED: 'Unassigned',
   NOT_SCHEDULED: 'Not Scheduled',
+  NO_PAYMENTS: 'No payments yet',
 }
 
 export const DELETE_CONFIRMATION = 'Are you sure you want to proceed?'
@@ -28,6 +29,10 @@ export const DISABLED_MESSAGES = {
   ORDER_NOT_OPEN: 'Only open orders can be changed',
   ORDER_NOT_DELETABLE: 'Only pending or cancelled orders can be deleted',
   INVOICE_HAS_PAYMENTS: 'Invoices with payments cannot be changed',
+  INVOICE_VOID: 'A void invoice cannot be changed',
+  INVOICE_NOT_OPEN: 'Only open or partially paid invoices can take payments',
+  INVOICE_NOT_VOIDABLE: 'Paid invoices and invoices with payments cannot be voided',
+  INVOICE_NOT_DELETABLE: 'Invoices with payments cannot be deleted; void them instead',
   CUSTOMER_IN_USE: 'Customers with orders or invoices cannot be deleted',
   TANK_IN_USE: 'Tanks with orders cannot be deleted',
 }
