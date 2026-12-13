@@ -1,5 +1,6 @@
 import DashboardIcon from '@mui/icons-material/Dashboard'
 import PeopleIcon from '@mui/icons-material/People'
+import PropaneTankIcon from '@mui/icons-material/PropaneTank'
 import type { Navigation } from '@toolpad/core/AppProvider'
 
 // Toolpad sidebar. Segments are route paths under src/routes/_dashboard; PageContainer
@@ -10,4 +11,5 @@ export const navigation: Navigation = [
   { segment: '', title: 'Dashboard', icon: <DashboardIcon /> },
   { kind: 'header', title: 'Accounts' },
   { segment: 'customers', title: 'Customers', icon: <PeopleIcon /> },
+  { segment: 'tanks', title: 'Tanks', icon: <PropaneTankIcon /> },
 ]

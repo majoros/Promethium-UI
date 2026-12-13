@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
 import { Route as DashboardCustomersRouteImport } from './routes/_dashboard/customers'
+import { Route as DashboardTanksRouteImport } from './routes/_dashboard/tanks'
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
@@ -27,27 +28,40 @@ const DashboardCustomersRoute = DashboardCustomersRouteImport.update({
   path: '/customers',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardTanksRoute = DashboardTanksRouteImport.update({
+  id: '/tanks',
+  path: '/tanks',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
   '/customers': typeof DashboardCustomersRoute
+  '/tanks': typeof DashboardTanksRoute
 }
 export interface FileRoutesByTo {
   '/customers': typeof DashboardCustomersRoute
+  '/tanks': typeof DashboardTanksRoute
   '/': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_dashboard': typeof DashboardRouteWithChildren
   '/_dashboard/customers': typeof DashboardCustomersRoute
+  '/_dashboard/tanks': typeof DashboardTanksRoute
   '/_dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/customers'
+  fullPaths: '/' | '/customers' | '/tanks'
   fileRoutesByTo: FileRoutesByTo
-  to: '/customers' | '/'
-  id: '__root__' | '/_dashboard' | '/_dashboard/customers' | '/_dashboard/'
+  to: '/customers' | '/tanks' | '/'
+  id:
+    | '__root__'
+    | '/_dashboard'
+    | '/_dashboard/customers'
+    | '/_dashboard/tanks'
+    | '/_dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,16 +91,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardCustomersRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/tanks': {
+      id: '/_dashboard/tanks'
+      path: '/tanks'
+      fullPath: '/tanks'
+      preLoaderRoute: typeof DashboardTanksRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
 interface DashboardRouteChildren {
   DashboardCustomersRoute: typeof DashboardCustomersRoute
+  DashboardTanksRoute: typeof DashboardTanksRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardCustomersRoute: DashboardCustomersRoute,
+  DashboardTanksRoute: DashboardTanksRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 
