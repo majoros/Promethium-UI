@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "build_dev": "tsc -b && vite build --mode development --sourcemap",
     "lint": "oxlint",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css,md}\"",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,11 +18,17 @@
     "@mui/icons-material": "^7.3.11",
     "@mui/material": "^7.3.11",
     "@mui/x-date-pickers": "^8.29.6",
+    "@tanstack/react-query": "^5.108.7",
     "@tanstack/react-router": "^1.171.0",
     "@toolpad/core": "^0.16.0",
+    "dayjs": "^1.11.23",
+    "export-to-csv": "^1.5.0",
+    "formik": "^2.4.9",
     "material-react-table": "^3.2.1",
+    "notistack": "^3.0.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "yup": "^1.7.1"
   },
   "devDependencies": {
     "@tanstack/react-router-devtools": "^1.167.5",
@@ -33,6 +41,7 @@
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
     "oxlint": "^1.94.0",
+    "prettier": "^3.10.2",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   }

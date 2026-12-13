@@ -19,10 +19,10 @@ function DashboardPage() {
       {tiles.map((tile) => (
         <Grid key={tile.label} size={{ xs: 12, sm: 6, md: 4 }}>
           <Paper sx={{ p: 3 }}>
-            <Typography variant="overline" color="text.secondary">
+            <Typography variant='overline' color='text.secondary'>
               {tile.label}
             </Typography>
-            <Typography variant="h4">{tile.value}</Typography>
+            <Typography variant='h4'>{tile.value}</Typography>
           </Paper>
         </Grid>
       ))}
