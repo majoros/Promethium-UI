@@ -9,7 +9,7 @@ export const Route = createFileRoute('/_dashboard')({
 function DashboardShell() {
   return (
     <DashboardLayout>
-      <PageContainer>
+      <PageContainer maxWidth='xl'>
         <Outlet />
       </PageContainer>
     </DashboardLayout>

@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as DashboardRouteImport } from './routes/_dashboard'
 import { Route as DashboardIndexRouteImport } from './routes/_dashboard/index'
-import { Route as DashboardDataRouteImport } from './routes/_dashboard/data'
+import { Route as DashboardCustomersRouteImport } from './routes/_dashboard/customers'
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
@@ -22,32 +22,32 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRoute,
 } as any)
-const DashboardDataRoute = DashboardDataRouteImport.update({
-  id: '/data',
-  path: '/data',
+const DashboardCustomersRoute = DashboardCustomersRouteImport.update({
+  id: '/customers',
+  path: '/customers',
   getParentRoute: () => DashboardRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
-  '/data': typeof DashboardDataRoute
+  '/customers': typeof DashboardCustomersRoute
 }
 export interface FileRoutesByTo {
-  '/data': typeof DashboardDataRoute
+  '/customers': typeof DashboardCustomersRoute
   '/': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_dashboard': typeof DashboardRouteWithChildren
-  '/_dashboard/data': typeof DashboardDataRoute
+  '/_dashboard/customers': typeof DashboardCustomersRoute
   '/_dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/data'
+  fullPaths: '/' | '/customers'
   fileRoutesByTo: FileRoutesByTo
-  to: '/data' | '/'
-  id: '__root__' | '/_dashboard' | '/_dashboard/data' | '/_dashboard/'
+  to: '/customers' | '/'
+  id: '__root__' | '/_dashboard' | '/_dashboard/customers' | '/_dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -70,23 +70,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRoute
     }
-    '/_dashboard/data': {
-      id: '/_dashboard/data'
-      path: '/data'
-      fullPath: '/data'
-      preLoaderRoute: typeof DashboardDataRouteImport
+    '/_dashboard/customers': {
+      id: '/_dashboard/customers'
+      path: '/customers'
+      fullPath: '/customers'
+      preLoaderRoute: typeof DashboardCustomersRouteImport
       parentRoute: typeof DashboardRoute
     }
   }
 }
 
 interface DashboardRouteChildren {
-  DashboardDataRoute: typeof DashboardDataRoute
+  DashboardCustomersRoute: typeof DashboardCustomersRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 const DashboardRouteChildren: DashboardRouteChildren = {
-  DashboardDataRoute: DashboardDataRoute,
+  DashboardCustomersRoute: DashboardCustomersRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 
