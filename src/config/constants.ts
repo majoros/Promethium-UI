@@ -58,6 +58,23 @@ export const ReportPeriods = {
 } as const
 export type ReportPeriod = (typeof ReportPeriods)[keyof typeof ReportPeriods]
 
+// Pricing
+//
+// Mirrors the per-gallon rules in the backend (managers/delivery_orders.py OrderRules and
+// managers/customers.py CustomerRules). Only used to prefill an invoice subtotal the way
+// completing the order would have; the server remains the source of truth.
+
+export const ORDER_TYPE_SURCHARGE_PER_GALLON: Record<OrderType, number> = {
+  AUTOMATIC: 0,
+  WILL_CALL: 0,
+  EMERGENCY: 0.5,
+}
+
+export const CUSTOMER_TYPE_PRICE_ADJUSTMENT_PER_GALLON: Record<CustomerType, number> = {
+  RESIDENTIAL: 0,
+  COMMERCIAL: -0.05,
+}
+
 // Labels
 
 export const USER_ROLE_LABELS: Record<UserRole, string> = {

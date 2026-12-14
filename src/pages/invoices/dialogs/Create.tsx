@@ -13,6 +13,7 @@ import { useMemo } from 'react'
 
 import { CancelButton, SaveButton } from '@/components/Button'
 import CustomerAutocomplete from '@/components/CustomerAutocomplete'
+import DeliveryOrderAutocomplete from '@/components/DeliveryOrderAutocomplete'
 import { DialogTitleWithExpand } from '@/components/dialogs/DialogTitleWithExpand'
 import { API_ENDPOINTS } from '@/config/api'
 import { OBJECT_LABELS } from '@/config/constants'
@@ -20,7 +21,10 @@ import { DATE_DISPLAY_FORMAT, DISABLED_MESSAGES } from '@/config/ui'
 import { useDialogSetup } from '@/hooks/useDialogSetup'
 import { useCreateRow, useEditRow } from '@/hooks/useTableActions'
 import type { CustomerProps } from '@/pages/customers/types'
-import { formatCurrency } from '@/utils/formatting'
+import { orderSubtotal, unitPrice } from '@/pages/delivery-orders/helpers'
+import { useUninvoicedOrders } from '@/pages/delivery-orders/hooks'
+import type { DeliveryOrderProps } from '@/pages/delivery-orders/types'
+import { formatCurrency, formatGallons, formatPricePerGallon } from '@/utils/formatting'
 import type { Dayjs } from '@/utils/utils'
 import {
   dayjs,
@@ -33,14 +37,18 @@ import { Yup, yup } from '@/utils/validation'
 import { canEditAmounts } from '../helpers'
 import type { InvoiceCreate, InvoiceProps, InvoiceUpdate } from '../types'
 
-// Create a manual invoice, or edit the dates, amounts and notes of an existing one.
-// Invoices for deliveries are raised by completing the order, so there is no order
-// picker here. The server derives status from payments, so it is not editable.
+// Create an invoice, or edit the dates, amounts and notes of an existing one.
+// Invoices for deliveries are normally raised by completing the order; the optional
+// order picker covers deliveries completed with that switched off, prefilling the
+// subtotal the way the server would have billed it. The server derives status from
+// payments, so it is not editable.
 
 // Types
 
 interface FormValues {
   customer: CustomerProps | null
+  /** Create only: the delivery being billed, if any. Fixed once the invoice exists. */
+  order: DeliveryOrderProps | null
   issued_on: Dayjs | null
   due_on: Dayjs | null
   /** Decimals stay as text while editing; the API accepts the string. */
@@ -67,6 +75,7 @@ const validDate = (value: Dayjs | null | undefined) => !value || value.isValid()
 
 const validationSchema = Yup.object({
   customer: Yup.object().nullable().required('Customer is required'),
+  order: Yup.object().nullable(),
   issued_on: Yup.mixed<Dayjs>().nullable().test('valid-date', 'Enter a valid date', validDate),
   due_on: Yup.mixed<Dayjs>()
     .nullable()
@@ -86,6 +95,7 @@ function getInitialValues(record?: InvoiceProps, customer?: CustomerProps): Form
   if (!record) {
     return {
       customer: customer ?? null,
+      order: null,
       issued_on: dayjs(),
       due_on: null,
       subtotal: '',
@@ -95,6 +105,7 @@ function getInitialValues(record?: InvoiceProps, customer?: CustomerProps): Form
   }
   return {
     customer: customer ?? null,
+    order: null,
     issued_on: record.issued_on ? dayjs(record.issued_on) : null,
     due_on: record.due_on ? dayjs(record.due_on) : null,
     subtotal: record.subtotal,
@@ -133,6 +144,7 @@ function buildUpdatePayload(values: FormValues, initial: FormValues): InvoiceUpd
 function buildCreatePayload(values: FormValues, customerPid: string): InvoiceCreate {
   return {
     customer_pid: customerPid,
+    order_pid: values.order?.pid ?? null,
     issued_on: toDate(values.issued_on),
     due_on: toDate(values.due_on),
     subtotal: toMoney(values.subtotal),
@@ -216,6 +228,42 @@ export default function CreateInvoiceDialog({
     onClose()
   }
 
+  const customer = formik.values.customer
+  const order = formik.values.order
+
+  const { orders: uninvoicedOrders, isLoading: ordersLoading } = useUninvoicedOrders({
+    customerPid: customer?.pid,
+    enabled: open && !isEdit,
+  })
+
+  const handleCustomerChange = (selected: CustomerProps | null) => {
+    void formik.setValues({ ...formik.values, customer: selected, order: null }, true)
+  }
+
+  // Picking an order bills it the way completing it would have: delivered gallons at
+  // the posted price with surcharges, issued on the delivery date.
+  const handleOrderChange = (selected: DeliveryOrderProps | null) => {
+    if (!selected) {
+      void formik.setFieldValue('order', null, true)
+      return
+    }
+    void formik.setValues(
+      {
+        ...formik.values,
+        order: selected,
+        subtotal: orderSubtotal(selected, customer).toFixed(2),
+        issued_on: selected.delivered_at ? dayjs(selected.delivered_at) : formik.values.issued_on,
+      },
+      true
+    )
+  }
+
+  const orderHelper = order
+    ? `${formatGallons(order.delivered_gallons ?? order.requested_gallons)} at ${formatPricePerGallon(unitPrice(order, customer))}`
+    : customer
+      ? 'Optional. Bill a completed delivery'
+      : 'Choose a customer first'
+
   const fieldError = (name: keyof FormValues) =>
     Boolean(formik.touched[name] && formik.errors[name])
   const helper = (name: keyof FormValues, text?: string) =>
@@ -270,7 +318,7 @@ export default function CreateInvoiceDialog({
             <CustomerAutocomplete
               id='invoice-customer'
               value={formik.values.customer}
-              onChange={(customer) => void formik.setFieldValue('customer', customer, true)}
+              onChange={handleCustomerChange}
               onBlur={() => void formik.setFieldTouched('customer', true)}
               required
               disabled={isEdit}
@@ -281,7 +329,21 @@ export default function CreateInvoiceDialog({
               }
             />
           </Grid>
-          <Grid size={{ xs: 6, md: 3 }}>
+          {isEdit ? null : (
+            <Grid size={{ xs: 12, md: 6 }}>
+              <DeliveryOrderAutocomplete
+                id='invoice-order'
+                value={order}
+                onChange={handleOrderChange}
+                onBlur={() => void formik.setFieldTouched('order', true)}
+                options={uninvoicedOrders}
+                isLoading={ordersLoading}
+                disabled={!customer}
+                helperText={orderHelper}
+              />
+            </Grid>
+          )}
+          <Grid size={{ xs: 6, md: isEdit ? 3 : 6 }}>
             <DatePicker
               label='Issued On'
               format={DATE_DISPLAY_FORMAT}
@@ -294,12 +356,14 @@ export default function CreateInvoiceDialog({
                   fullWidth: true,
                   onBlur: () => void formik.setFieldTouched('issued_on', true),
                   error: fieldError('issued_on'),
-                  helperText: isEdit ? 'Set at creation' : helper('issued_on', 'Defaults to today'),
+                  helperText: isEdit
+                    ? 'Set at creation'
+                    : helper('issued_on', order ? 'Delivery date' : 'Defaults to today'),
                 },
               }}
             />
           </Grid>
-          <Grid size={{ xs: 6, md: 3 }}>
+          <Grid size={{ xs: 6, md: isEdit ? 3 : 6 }}>
             <DatePicker
               label='Due On'
               format={DATE_DISPLAY_FORMAT}
@@ -327,7 +391,12 @@ export default function CreateInvoiceDialog({
           </Grid>
 
           <Grid size={{ xs: 12, sm: 4 }}>
-            {moneyField('subtotal', 'Subtotal', true, 'Amount before tax')}
+            {moneyField(
+              'subtotal',
+              'Subtotal',
+              true,
+              order ? 'From the delivery; adjust if needed' : 'Amount before tax'
+            )}
           </Grid>
           <Grid size={{ xs: 12, sm: 4 }}>
             {moneyField('tax', 'Tax', false, 'Sales tax, if any')}
