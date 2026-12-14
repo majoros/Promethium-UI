@@ -1,5 +1,7 @@
 import DashboardIcon from '@mui/icons-material/Dashboard'
 import DepartureBoardIcon from '@mui/icons-material/DepartureBoard'
+import LocalShippingIcon from '@mui/icons-material/LocalShipping'
+import ManageAccountsIcon from '@mui/icons-material/ManageAccounts'
 import PaymentsIcon from '@mui/icons-material/Payments'
 import PeopleIcon from '@mui/icons-material/People'
 import PropaneTankIcon from '@mui/icons-material/PropaneTank'
@@ -17,7 +19,10 @@ export const navigation: Navigation = [
   { segment: 'tanks', title: 'Tanks', icon: <PropaneTankIcon /> },
   { kind: 'header', title: 'Operations' },
   { segment: 'delivery-orders', title: 'Delivery Orders', icon: <DepartureBoardIcon /> },
+  { segment: 'trucks', title: 'Trucks', icon: <LocalShippingIcon /> },
   { kind: 'header', title: 'Billing' },
   { segment: 'invoices', title: 'Invoices', icon: <ReceiptLongIcon /> },
   { segment: 'payments', title: 'Payments', icon: <PaymentsIcon /> },
+  { kind: 'header', title: 'Admin' },
+  { segment: 'users', title: 'Users', icon: <ManageAccountsIcon /> },
 ]

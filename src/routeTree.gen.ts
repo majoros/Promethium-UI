@@ -16,6 +16,8 @@ import { Route as DashboardDeliveryOrdersRouteImport } from './routes/_dashboard
 import { Route as DashboardInvoicesRouteImport } from './routes/_dashboard/invoices'
 import { Route as DashboardPaymentsRouteImport } from './routes/_dashboard/payments'
 import { Route as DashboardTanksRouteImport } from './routes/_dashboard/tanks'
+import { Route as DashboardTrucksRouteImport } from './routes/_dashboard/trucks'
+import { Route as DashboardUsersRouteImport } from './routes/_dashboard/users'
 
 const DashboardRoute = DashboardRouteImport.update({
   id: '/_dashboard',
@@ -51,6 +53,16 @@ const DashboardTanksRoute = DashboardTanksRouteImport.update({
   path: '/tanks',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardTrucksRoute = DashboardTrucksRouteImport.update({
+  id: '/trucks',
+  path: '/trucks',
+  getParentRoute: () => DashboardRoute,
+} as any)
+const DashboardUsersRoute = DashboardUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => DashboardRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof DashboardIndexRoute
@@ -59,6 +71,8 @@ export interface FileRoutesByFullPath {
   '/invoices': typeof DashboardInvoicesRoute
   '/payments': typeof DashboardPaymentsRoute
   '/tanks': typeof DashboardTanksRoute
+  '/trucks': typeof DashboardTrucksRoute
+  '/users': typeof DashboardUsersRoute
 }
 export interface FileRoutesByTo {
   '/customers': typeof DashboardCustomersRoute
@@ -66,6 +80,8 @@ export interface FileRoutesByTo {
   '/invoices': typeof DashboardInvoicesRoute
   '/payments': typeof DashboardPaymentsRoute
   '/tanks': typeof DashboardTanksRoute
+  '/trucks': typeof DashboardTrucksRoute
+  '/users': typeof DashboardUsersRoute
   '/': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
@@ -76,6 +92,8 @@ export interface FileRoutesById {
   '/_dashboard/invoices': typeof DashboardInvoicesRoute
   '/_dashboard/payments': typeof DashboardPaymentsRoute
   '/_dashboard/tanks': typeof DashboardTanksRoute
+  '/_dashboard/trucks': typeof DashboardTrucksRoute
+  '/_dashboard/users': typeof DashboardUsersRoute
   '/_dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
@@ -87,6 +105,8 @@ export interface FileRouteTypes {
     | '/invoices'
     | '/payments'
     | '/tanks'
+    | '/trucks'
+    | '/users'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/customers'
@@ -94,6 +114,8 @@ export interface FileRouteTypes {
     | '/invoices'
     | '/payments'
     | '/tanks'
+    | '/trucks'
+    | '/users'
     | '/'
   id:
     | '__root__'
@@ -103,6 +125,8 @@ export interface FileRouteTypes {
     | '/_dashboard/invoices'
     | '/_dashboard/payments'
     | '/_dashboard/tanks'
+    | '/_dashboard/trucks'
+    | '/_dashboard/users'
     | '/_dashboard/'
   fileRoutesById: FileRoutesById
 }
@@ -161,6 +185,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardTanksRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/_dashboard/trucks': {
+      id: '/_dashboard/trucks'
+      path: '/trucks'
+      fullPath: '/trucks'
+      preLoaderRoute: typeof DashboardTrucksRouteImport
+      parentRoute: typeof DashboardRoute
+    }
+    '/_dashboard/users': {
+      id: '/_dashboard/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof DashboardUsersRouteImport
+      parentRoute: typeof DashboardRoute
+    }
   }
 }
 
@@ -170,6 +208,8 @@ interface DashboardRouteChildren {
   DashboardInvoicesRoute: typeof DashboardInvoicesRoute
   DashboardPaymentsRoute: typeof DashboardPaymentsRoute
   DashboardTanksRoute: typeof DashboardTanksRoute
+  DashboardTrucksRoute: typeof DashboardTrucksRoute
+  DashboardUsersRoute: typeof DashboardUsersRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
@@ -179,6 +219,8 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardInvoicesRoute: DashboardInvoicesRoute,
   DashboardPaymentsRoute: DashboardPaymentsRoute,
   DashboardTanksRoute: DashboardTanksRoute,
+  DashboardTrucksRoute: DashboardTrucksRoute,
+  DashboardUsersRoute: DashboardUsersRoute,
   DashboardIndexRoute: DashboardIndexRoute,
 }
 
